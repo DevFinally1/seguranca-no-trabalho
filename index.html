@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Segurança no Trabalho na Enfermagem | Apresentação</title>
+    <style>
+      :root {
+        --bg: #f4f7fb;
+        --bg-soft: #edf2f8;
+        --panel: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --primary: #1f4e79;
+        --primary-2: #2d6a9f;
+        --accent: #2f855a;
+        --line: #dbe3ee;
+        --shadow: 0 18px 50px rgba(15, 23, 42, 0.1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+        color: var(--text);
+        background: radial-gradient(
+            circle at top left,
+            rgba(31, 78, 121, 0.08),
+            transparent 24%
+          ),
+          radial-gradient(
+            circle at bottom right,
+            rgba(47, 133, 90, 0.07),
+            transparent 20%
+          ),
+          linear-gradient(135deg, var(--bg), var(--bg-soft));
+      }
+
+      .deck {
+        width: 100vw;
+        height: 100vh;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .slide {
+        position: absolute;
+        inset: 0;
+        padding: 34px 42px 86px;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        opacity: 0;
+        transform: translateX(40px) scale(0.99);
+        pointer-events: none;
+        transition: 0.4s ease;
+      }
+
+      .slide.active {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+        pointer-events: auto;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 22px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .badge {
+        width: 58px;
+        height: 58px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, var(--primary), var(--primary-2));
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 1.4rem;
+        font-weight: 700;
+        box-shadow: var(--shadow);
+      }
+
+      .brand small {
+        display: block;
+        color: #64748b;
+        font-size: 0.84rem;
+        letter-spacing: 0.6px;
+        font-weight: 700;
+        margin-bottom: 3px;
+      }
+
+      .brand strong {
+        font-size: 1.1rem;
+        color: var(--text);
+      }
+
+      .counter {
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid var(--line);
+        color: #64748b;
+        padding: 10px 16px;
+        border-radius: 999px;
+        font-weight: 700;
+        box-shadow: var(--shadow);
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 1.02fr 0.98fr;
+        gap: 30px;
+        align-items: center;
+        height: 100%;
+      }
+
+      .tag {
+        display: inline-block;
+        padding: 9px 14px;
+        border-radius: 999px;
+        background: rgba(31, 78, 121, 0.08);
+        color: var(--primary);
+        border: 1px solid rgba(31, 78, 121, 0.1);
+        font-size: 0.86rem;
+        font-weight: 700;
+        margin-bottom: 18px;
+      }
+
+      h1,
+      h2 {
+        font-size: clamp(2.7rem, 6vw, 5rem);
+        line-height: 1.02;
+        letter-spacing: -1.5px;
+        margin-bottom: 14px;
+        max-width: 760px;
+      }
+
+      h1 span,
+      h2 span {
+        color: var(--primary-2);
+      }
+
+      .subtitle {
+        font-size: 1.08rem;
+        color: var(--muted);
+        line-height: 1.6;
+        max-width: 650px;
+        margin-bottom: 24px;
+      }
+
+      .points {
+        display: grid;
+        gap: 14px;
+        max-width: 680px;
+      }
+
+      .point {
+        background: linear-gradient(180deg, #ffffff, #f8fafc);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 18px 20px;
+        box-shadow: var(--shadow);
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .point span {
+        color: var(--primary-2);
+      }
+
+      .visual {
+        position: relative;
+        height: 100%;
+        min-height: 480px;
+        border-radius: 32px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--line);
+        background: var(--panel);
+      }
+
+      .visual img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .overlay {
+        position: absolute;
+        left: 22px;
+        right: 22px;
+        bottom: 22px;
+        padding: 15px 17px;
+        border-radius: 18px;
+        background: rgba(15, 23, 42, 0.78);
+        color: #fff;
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.45;
+        backdrop-filter: blur(6px);
+      }
+
+      .bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 18px;
+        margin-top: 18px;
+      }
+
+      .progress-wrap {
+        flex: 1;
+        max-width: 760px;
+        height: 12px;
+        background: rgba(31, 78, 121, 0.1);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .progress {
+        height: 100%;
+        width: 0;
+        border-radius: 999px;
+        background: linear-gradient(
+          90deg,
+          var(--primary),
+          var(--primary-2),
+          var(--accent)
+        );
+        transition: 0.3s ease;
+      }
+
+      .controls {
+        display: flex;
+        gap: 12px;
+      }
+
+      .btn {
+        padding: 14px 22px;
+        border-radius: 16px;
+        font-size: 1rem;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        transition: 0.2s ease;
+      }
+
+      .btn.prev {
+        background: #fff;
+        color: var(--text);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+      }
+
+      .btn.next {
+        background: linear-gradient(135deg, var(--primary), var(--primary-2));
+        color: #fff;
+        box-shadow: var(--shadow);
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .hint {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 18px;
+        color: #64748b;
+        font-size: 0.92rem;
+        font-weight: 700;
+      }
+
+      @media (max-width: 1100px) {
+        html,
+        body {
+          overflow: auto;
+        }
+
+        .deck {
+          min-height: 100vh;
+          height: auto;
+        }
+
+        .slide {
+          overflow: auto;
+          padding-bottom: 120px;
+        }
+
+        .layout {
+          grid-template-columns: 1fr;
+        }
+
+        .visual {
+          min-height: 320px;
+        }
+
+        .hint {
+          display: none;
+        }
+      }
+
+      @media (max-width: 700px) {
+        .slide {
+          padding: 22px 18px 110px;
+        }
+
+        .topbar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .bottom {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .controls {
+          width: 100%;
+        }
+
+        .btn {
+          flex: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="deck">
+      <section class="slide active">
+        <div class="topbar">
+          <div class="brand">
+            <div class="badge">🩺</div>
+            <div>
+              <small>APRESENTAÇÃO PROFISSIONAL</small>
+              <strong>Segurança no Trabalho na Enfermagem</strong>
+            </div>
+          </div>
+          <div class="counter">Slide 1 de 5</div>
+        </div>
+
+        <div class="layout">
+          <div>
+            <div class="tag">Tema central</div>
+            <h1><span>Cuidar</span> também exige proteção.</h1>
+            <p class="subtitle">
+              Na enfermagem, segurança no trabalho significa preservar o
+              profissional, o paciente e a qualidade da assistência.
+            </p>
+
+            <div class="points">
+              <div class="point"><span>Proteção</span> do profissional</div>
+              <div class="point"><span>Segurança</span> do paciente</div>
+              <div class="point"><span>Qualidade</span> no cuidado</div>
+            </div>
+          </div>
+
+          <div class="visual">
+            <img
+              src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1600&q=80"
+              alt="Profissional de enfermagem em atendimento"
+            />
+            <div class="overlay">
+              Na enfermagem, proteger quem cuida é parte essencial do cuidado.
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom">
+          <div class="progress-wrap">
+            <div class="progress" style="width: 20%"></div>
+          </div>
+          <div class="controls">
+            <button class="btn prev" disabled>Anterior</button>
+            <button class="btn next" data-next>Próximo</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="topbar">
+          <div class="brand">
+            <div class="badge">1</div>
+            <div>
+              <small>RISCOS</small>
+              <strong>O que ameaça a equipe?</strong>
+            </div>
+          </div>
+          <div class="counter">Slide 2 de 5</div>
+        </div>
+
+        <div class="layout">
+          <div>
+            <div class="tag">Exposição diária</div>
+            <h2>A enfermagem convive com <span>riscos constantes</span>.</h2>
+            <p class="subtitle">
+              O ambiente hospitalar exige atenção contínua diante de agentes
+              biológicos, esforço físico e pressão emocional.
+            </p>
+
+            <div class="points">
+              <div class="point">
+                <span>Risco biológico</span> e contaminação
+              </div>
+              <div class="point"><span>Esforço físico</span> e sobrecarga</div>
+              <div class="point"><span>Estresse</span> e desgaste mental</div>
+            </div>
+          </div>
+
+          <div class="visual">
+            <img
+              src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1600&q=80"
+              alt="Profissionais da saúde em hospital"
+            />
+            <div class="overlay">
+              O risco faz parte da rotina. A prevenção precisa fazer parte da
+              cultura.
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom">
+          <div class="progress-wrap">
+            <div class="progress" style="width: 40%"></div>
+          </div>
+          <div class="controls">
+            <button class="btn prev" data-prev>Anterior</button>
+            <button class="btn next" data-next>Próximo</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="topbar">
+          <div class="brand">
+            <div class="badge">2</div>
+            <div>
+              <small>BIOSSEGURANÇA</small>
+              <strong>Como prevenir?</strong>
+            </div>
+          </div>
+          <div class="counter">Slide 3 de 5</div>
+        </div>
+
+        <div class="layout">
+          <div>
+            <div class="tag">Proteção prática</div>
+            <h2><span>Biossegurança</span> é rotina, não detalhe.</h2>
+            <p class="subtitle">
+              Na enfermagem, práticas seguras reduzem acidentes, evitam
+              contaminações e fortalecem a assistência.
+            </p>
+
+            <div class="points">
+              <div class="point"><span>EPIs</span> usados corretamente</div>
+              <div class="point">
+                <span>Higienização</span> constante das mãos
+              </div>
+              <div class="point">
+                <span>Descarte seguro</span> de materiais perfurocortantes
+              </div>
+            </div>
+          </div>
+
+          <div class="visual">
+            <img
+              src="https://images.unsplash.com/photo-1584433144859-1fc3ab64a957?auto=format&fit=crop&w=1600&q=80"
+              alt="Profissional da saúde com equipamentos de proteção"
+            />
+            <div class="overlay">
+              Na enfermagem, segurança começa nos pequenos procedimentos.
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom">
+          <div class="progress-wrap">
+            <div class="progress" style="width: 60%"></div>
+          </div>
+          <div class="controls">
+            <button class="btn prev" data-prev>Anterior</button>
+            <button class="btn next" data-next>Próximo</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="topbar">
+          <div class="brand">
+            <div class="badge">3</div>
+            <div>
+              <small>ÉTICA E SIGILO</small>
+              <strong>O que também precisa ser protegido?</strong>
+            </div>
+          </div>
+          <div class="counter">Slide 4 de 5</div>
+        </div>
+
+        <div class="layout">
+          <div>
+            <div class="tag">Responsabilidade profissional</div>
+            <h2>Na enfermagem, <span>sigilo</span> também é segurança.</h2>
+            <p class="subtitle">
+              Proteger informações do paciente é parte do cuidado ético e da
+              confiança na assistência.
+            </p>
+
+            <div class="points">
+              <div class="point"><span>Privacidade</span> do paciente</div>
+              <div class="point">
+                <span>Ética</span> na conduta profissional
+              </div>
+              <div class="point">
+                <span>Confiança</span> na relação de cuidado
+              </div>
+            </div>
+          </div>
+
+          <div class="visual">
+            <img
+              src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=1600&q=80"
+              alt="Profissional da saúde analisando prontuário"
+            />
+            <div class="overlay">
+              Cuidar da informação do paciente também é cuidar da dignidade
+              dele.
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom">
+          <div class="progress-wrap">
+            <div class="progress" style="width: 80%"></div>
+          </div>
+          <div class="controls">
+            <button class="btn prev" data-prev>Anterior</button>
+            <button class="btn next" data-next>Próximo</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="topbar">
+          <div class="brand">
+            <div class="badge">4</div>
+            <div>
+              <small>ENCERRAMENTO</small>
+              <strong>Conclusão</strong>
+            </div>
+          </div>
+          <div class="counter">Slide 5 de 5</div>
+        </div>
+
+        <div class="layout">
+          <div>
+            <div class="tag">Mensagem final</div>
+            <h2>Segurança na enfermagem é <span>proteger quem cuida</span>.</h2>
+            <p class="subtitle">
+              Quando o profissional está seguro, o cuidado se torna mais humano,
+              ético e eficaz.
+            </p>
+
+            <div class="points">
+              <div class="point"><span>Profissional</span> mais protegido</div>
+              <div class="point"><span>Paciente</span> mais seguro</div>
+              <div class="point"><span>Assistência</span> mais qualificada</div>
+            </div>
+          </div>
+
+          <div class="visual">
+            <img
+              src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=1600&q=80"
+              alt="Equipe de enfermagem em ambiente hospitalar"
+            />
+            <div class="overlay">
+              Valorizar a segurança na enfermagem é valorizar a vida em todas as
+              dimensões do cuidado.
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom">
+          <div class="progress-wrap">
+            <div class="progress" style="width: 100%"></div>
+          </div>
+          <div class="controls">
+            <button class="btn prev" data-prev>Anterior</button>
+            <button class="btn next" disabled>Fim</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="hint">Use ← →, espaço ou os botões para navegar.</div>
+    </div>
+
+    <script>
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      let current = 0;
+
+      function showSlide(index) {
+        if (index < 0 || index >= slides.length || index === current) return;
+        slides[current].classList.remove("active");
+        slides[index].classList.add("active");
+        current = index;
+      }
+
+      function nextSlide() {
+        if (current < slides.length - 1) showSlide(current + 1);
+      }
+
+      function prevSlide() {
+        if (current > 0) showSlide(current - 1);
+      }
+
+      document.querySelectorAll("[data-next]").forEach((btn) => {
+        btn.addEventListener("click", nextSlide);
+      });
+
+      document.querySelectorAll("[data-prev]").forEach((btn) => {
+        btn.addEventListener("click", prevSlide);
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (["ArrowRight", " ", "PageDown"].includes(e.key)) {
+          e.preventDefault();
+          nextSlide();
+        }
+        if (["ArrowLeft", "PageUp"].includes(e.key)) {
+          e.preventDefault();
+          prevSlide();
+        }
+      });
+
+      let touchStartX = 0;
+      let touchEndX = 0;
+
+      document.addEventListener(
+        "touchstart",
+        (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+        },
+        { passive: true }
+      );
+
+      document.addEventListener(
+        "touchend",
+        (e) => {
+          touchEndX = e.changedTouches[0].screenX;
+          const diff = touchEndX - touchStartX;
+          if (Math.abs(diff) > 60) {
+            if (diff < 0) nextSlide();
+            else prevSlide();
+          }
+        },
+        { passive: true }
+      );
+    </script>
+  </body>
+</html>
